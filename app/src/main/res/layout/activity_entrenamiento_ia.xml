@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2F7"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="55dp"
+        android:paddingBottom="30dp">
+
+        <!-- 🔥 TÍTULO -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Entrenamiento Inteligente"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:fontFamily="@font/orbitron_black"
+            android:letterSpacing="0.03"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- 🔥 TARJETA PRINCIPAL -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="22dp"
+            android:elevation="6dp"
+            android:layout_marginBottom="22dp">
+
+            <!-- NIVEL -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nivel"
+                android:textColor="#374151"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerNivelIA"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="#F3F4F6"
+                android:theme="@style/SpinnerTheme"/>
+
+            <!-- OBJETIVO -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Objetivo"
+                android:textColor="#374151"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerObjetivo"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="#F3F4F6"
+                android:theme="@style/SpinnerTheme"/>
+
+            <!-- 🔥 FATIGA -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Estado físico"
+                android:textColor="#374151"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerFatiga"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="#F3F4F6"
+                android:theme="@style/SpinnerTheme"/>
+
+            <!-- 🔥 INTENSIDAD -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Intensidad deseada"
+                android:textColor="#374151"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerIntensidad"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="#F3F4F6"
+                android:theme="@style/SpinnerTheme"/>
+
+        </LinearLayout>
+
+        <!-- 🔥 RESULTADO IA -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#111827"
+            android:padding="24dp"
+            android:elevation="6dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recomendación IA"
+                android:textColor="#9CA3AF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03"/>
+
+            <TextView
+                android:id="@+id/txtResultadoIA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tu entrenamiento aparecerá aquí"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="16dp"/>
+
+        </LinearLayout>
+
+        <!-- 🔥 BOTÓN GENERAR -->
+
+        <Button
+            android:id="@+id/btnGenerarIA"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="Generar entrenamiento"
+            android:textAllCaps="false"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/orbitron_black"
+            android:letterSpacing="0.03"
+            android:backgroundTint="#6D5DF6"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- 🔥 BOTÓN GUARDAR -->
+
+        <Button
+            android:id="@+id/btnGuardarIA"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="Guardar en calendario"
+            android:textAllCaps="false"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/orbitron_black"
+            android:letterSpacing="0.03"
+            android:backgroundTint="#8B5CF6"/>
+
+    </LinearLayout>
+
+</ScrollView>

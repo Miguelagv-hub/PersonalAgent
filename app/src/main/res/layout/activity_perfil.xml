@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <!-- ================================= -->
+        <!-- 🔥 HEADER -->
+        <!-- ================================= -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PERFIL"
+            android:textColor="#0F172A"
+            android:textSize="34sp"
+            android:fontFamily="@font/orbitron_black"
+            android:layout_marginBottom="6dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tu identidad dentro de Personal Agent"
+            android:textColor="#64748B"
+            android:textSize="15sp"
+            android:fontFamily="@font/orbitron_black"
+            android:layout_marginBottom="26dp"/>
+
+        <!-- ================================= -->
+        <!-- 🔥 CARD PERFIL -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:layout_marginBottom="22dp">
+
+            <ImageView
+                android:id="@+id/imgPerfil"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@android:drawable/ic_menu_myplaces"
+                android:tint="#7C3AED"
+                android:background="#EEF2FF"
+                android:padding="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:id="@+id/txtNombrePerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Miguel"
+                android:textColor="#0F172A"
+                android:textSize="24sp"
+                android:fontFamily="@font/orbitron_black"/>
+
+            <TextView
+                android:id="@+id/txtNivelPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nivel 1 · 0 XP"
+                android:textColor="#7C3AED"
+                android:textSize="15sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pulsa la foto para cambiarla"
+                android:textColor="#94A3B8"
+                android:textSize="13sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginTop="12dp"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 DATOS -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:layout_marginBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DATOS PERSONALES"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="16dp"/>
+
+            <EditText
+                android:id="@+id/inputPeso"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Peso"
+                android:inputType="numberDecimal"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
+                android:textSize="15sp"
+                android:background="#EEF2FF"
+                android:padding="14dp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/inputAltura"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Altura"
+                android:inputType="numberDecimal"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
+                android:textSize="15sp"
+                android:background="#EEF2FF"
+                android:padding="14dp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/inputEdad"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Edad"
+                android:inputType="number"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
+                android:textSize="15sp"
+                android:background="#EEF2FF"
+                android:padding="14dp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/inputObjetivo"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Objetivo"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
+                android:textSize="15sp"
+                android:background="#EEF2FF"
+                android:padding="14dp"
+                android:fontFamily="@font/orbitron_black"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 RESUMEN -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEF2FF"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:layout_marginBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RESUMEN PERSONAL"
+                android:textColor="#7C3AED"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="14dp"/>
+
+            <TextView
+                android:id="@+id/txtResumenPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entrenamientos: 0\nTareas completadas: 0\nEstado: construyendo disciplina."
+                android:textColor="#334155"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp"
+                android:fontFamily="@font/orbitron_black"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 BOTÓN -->
+        <!-- ================================= -->
+
+        <Button
+            android:id="@+id/btnGuardarPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Guardar perfil"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="@font/orbitron_black"
+            android:backgroundTint="#7C3AED"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="45dp"
+        android:paddingBottom="30dp">
+
+        <!-- ================================= -->
+        <!-- 🔥 HEADER -->
+        <!-- ================================= -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DESCANSO"
+            android:textColor="#0F172A"
+            android:textSize="34sp"
+            android:fontFamily="@font/orbitron_black"
+            android:letterSpacing="0.05"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Análisis semanal de recuperación"
+            android:textColor="#64748B"
+            android:textSize="15sp"
+            android:fontFamily="@font/orbitron_black"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- ================================= -->
+        <!-- 🔥 SCORE CARD -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="24dp"
+            android:elevation="8dp"
+            android:layout_marginBottom="22dp">
+
+            <!-- SCORE -->
+
+            <TextView
+                android:id="@+id/txtPorcentajeDescanso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#0F172A"
+                android:textSize="42sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03"/>
+
+            <TextView
+                android:id="@+id/txtEstadoDescanso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SIN DATOS"
+                android:textColor="#64748B"
+                android:textSize="15sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- BARRA -->
+
+            <ProgressBar
+                android:id="@+id/progresoDescanso"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#8B5CF6"
+                android:backgroundTint="#E2E8F0"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 SEMANA VISUAL -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="22dp"
+            android:elevation="8dp"
+            android:layout_marginBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RECUPERACIÓN SEMANAL"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- DÍAS -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- L -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="L"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayLunes"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- M -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="M"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayMartes"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- X -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="X"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayMiercoles"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- J -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="J"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayJueves"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- V -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="V"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayViernes"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- S -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="S"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/daySabado"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- D -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="D"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/orbitron_black"/>
+
+                    <View
+                        android:id="@+id/dayDomingo"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 REGISTRO -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="24dp"
+            android:elevation="8dp"
+            android:layout_marginBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REGISTRO DE DESCANSO"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- HORAS -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HORAS DORMIDAS"
+                android:textColor="#64748B"
+                android:textSize="14sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/inputHoras"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:hint="7.5"
+                android:inputType="numberDecimal"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
+                android:textSize="17sp"
+                android:fontFamily="@font/orbitron_black"
+                android:padding="14dp"
+                android:background="#EEF2FF"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 IA -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#EEF2FF"
+            android:padding="24dp"
+            android:elevation="8dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IA DE RECUPERACIÓN"
+                android:textColor="#7C3AED"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="La IA analiza tu recuperación semanal y calidad del sueño para recomendar intensidad de entrenamiento y descanso."
+                android:textColor="#334155"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp"
+                android:fontFamily="@font/orbitron_black"/>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- 🔥 BOTÓN -->
+        <!-- ================================= -->
+
+        <Button
+            android:id="@+id/btnGuardarDescanso"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="GUARDAR DESCANSO"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="@font/orbitron_black"
+            android:backgroundTint="#7C3AED"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2F7"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="60dp"
+        android:paddingBottom="30dp">
+
+        <!-- TÍTULO -->
+
+        <TextView
+            android:id="@+id/txtTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Estadísticas"
+            android:textColor="#111827"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/orbitron_black"
+            android:letterSpacing="0.03"
+            android:layout_marginBottom="28dp" />
+
+        <!-- TARJETA NIVEL -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:layout_marginBottom="22dp"
+            android:background="#111827"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nivel actual"
+                android:textColor="#9CA3AF"
+                android:textSize="18sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03" />
+
+            <TextView
+                android:id="@+id/txtNivel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nivel 1 - Novato"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.04"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                android:id="@+id/txtXP"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 100 XP"
+                android:textColor="#D1D5DB"
+                android:textSize="16sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03"
+                android:layout_marginTop="6dp" />
+
+            <ProgressBar
+                android:id="@+id/progresoXP"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="20dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#8B5CF6"
+                android:progressBackgroundTint="#374151" />
+
+        </LinearLayout>
+
+        <!-- PRODUCTIVIDAD -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:orientation="vertical"
+            android:background="#6D5DF6"
+            android:padding="24dp"
+            android:layout_marginBottom="22dp"
+            android:elevation="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nivel de productividad"
+                android:textColor="#DAD7FF"
+                android:textSize="18sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03" />
+
+            <TextView
+                android:id="@+id/txtPorcentaje"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FFFFFF"
+                android:textSize="52sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03"
+                android:layout_marginTop="10dp" />
+
+            <ProgressBar
+                android:id="@+id/progresoProductividad"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="18dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#FFFFFF"
+                android:progressBackgroundTint="#9B90FF" />
+
+        </LinearLayout>
+
+        <!-- COMPLETADAS / PENDIENTES -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- COMPLETADAS -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:background="#FFFFFF"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Completadas"
+                    android:textColor="#374151"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/orbitron_black"
+                    android:letterSpacing="0.02" />
+
+                <TextView
+                    android:id="@+id/txtCompletadas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#4CAF50"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/orbitron_black"
+                    android:letterSpacing="0.03"
+                    android:layout_marginTop="20dp" />
+
+            </LinearLayout>
+
+            <!-- PENDIENTES -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="#FFFFFF"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pendientes"
+                    android:textColor="#374151"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/orbitron_black"
+                    android:letterSpacing="0.02" />
+
+                <TextView
+                    android:id="@+id/txtPendientes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#FF9800"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/orbitron_black"
+                    android:letterSpacing="0.03"
+                    android:layout_marginTop="20dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- SISTEMA DE RACHA -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="10dp"
+            android:orientation="vertical"
+            android:padding="26dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NIVEL DE RACHA"
+                android:textColor="#111827"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.08"
+                android:shadowColor="#FFA726"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="12" />
+
+            <!-- GIF -->
+
+            <FrameLayout
+                android:layout_width="320dp"
+                android:layout_height="320dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp">
+
+                <ImageView
+                    android:id="@+id/imgRacha"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Racha" />
+
+            </FrameLayout>
+
+            <!-- NIVEL -->
+
+            <TextView
+                android:id="@+id/txtNivelRacha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Novato"
+                android:textColor="#000000"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.04"
+                android:layout_gravity="center"
+                android:layout_marginTop="-20dp" />
+
+            <!-- DÍAS -->
+
+            <TextView
+                android:id="@+id/txtRacha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 días"
+                android:textColor="#F59E0B"
+                android:textSize="46sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.03"
+                android:layout_gravity="center"
+                android:layout_marginTop="2dp" />
+
+            <!-- MENSAJE -->
+
+            <TextView
+                android:id="@+id/txtMensajeRacha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sigue así para evolucionar tu llama"
+                android:textColor="#4B5563"
+                android:textSize="15sp"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.02"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- GRÁFICA -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="5dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Actividad semanal"
+                android:textColor="#374151"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/orbitron_black"
+                android:letterSpacing="0.04"
+                android:layout_marginBottom="16dp" />
+
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/barChart"
+                android:layout_width="match_parent"
+                android:layout_height="300dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

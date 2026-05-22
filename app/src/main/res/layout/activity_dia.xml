@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <!-- FECHA -->
+    <TextView
+        android:id="@+id/txtFecha"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Día"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#1F2937"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- INPUT -->
+    <EditText
+        android:id="@+id/inputTarea"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nueva tarea..."
+        android:padding="12dp"
+        android:background="@android:drawable/edit_text"
+
+        app:layout_constraintTop_toBottomOf="@id/txtFecha"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnAgregar"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"/>
+
+    <!-- BOTÓN -->
+    <Button
+        android:id="@+id/btnAgregar"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:text="+"
+
+        app:layout_constraintTop_toTopOf="@id/inputTarea"
+        app:layout_constraintBottom_toBottomOf="@id/inputTarea"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- LISTA -->
+    <ListView
+        android:id="@+id/listaTareas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+
+        app:layout_constraintTop_toBottomOf="@id/inputTarea"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        android:layout_marginTop="20dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
