@@ -3,6 +3,7 @@ package com.example.personalagent;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,184 +12,524 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
-import java.time.LocalDate; // 🔥 IMPORTANTE
-import java.util.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Locale;
 
 public class EntrenamientoActivity extends AppCompatActivity {
 
+    private Spinner spinnerCategoria;
     private Spinner spinnerNivel;
+
     private TextView txtRecomendacion;
+
     private Button btnAñadir;
 
+    private EditText inputDistancia;
+    private EditText inputTiempo;
+
     private SharedPreferences prefs;
+
     private Gson gson;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_entrenamiento);
 
-        spinnerNivel = findViewById(R.id.spinnerNivel);
-        txtRecomendacion = findViewById(R.id.txtRecomendacion);
-        btnAñadir = findViewById(R.id.btnAñadir);
+        spinnerCategoria =
+                findViewById(R.id.spinnerCategoria);
+
+        spinnerNivel =
+                findViewById(R.id.spinnerNivel);
+
+        txtRecomendacion =
+                findViewById(R.id.txtRecomendacion);
+
+        btnAñadir =
+                findViewById(R.id.btnAñadir);
+
+        inputDistancia =
+                findViewById(R.id.inputDistancia);
+
+        inputTiempo =
+                findViewById(R.id.inputTiempo);
 
         gson = new Gson();
-        prefs = getSharedPreferences("tareas", MODE_PRIVATE);
 
-        String[] niveles = {"Básico", "Intermedio", "Avanzado"};
+        prefs =
+                getSharedPreferences(
+                        "tareas",
+                        MODE_PRIVATE
+                );
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_dropdown_item,
-                niveles
+        // =====================================
+        // 🔥 CATEGORÍAS
+        // =====================================
+
+        String[] categorias = {
+                "Hipertrofia",
+                "Calistenia",
+                "Carrera",
+                "Natación"
+        };
+
+        // =====================================
+        // 🔥 NIVELES
+        // =====================================
+
+        String[] niveles = {
+                "Básico",
+                "Intermedio",
+                "Avanzado"
+        };
+
+        // =====================================
+        // 🔥 ADAPTER CATEGORÍA
+        // =====================================
+
+        ArrayAdapter<String> categoriaAdapter =
+                new ArrayAdapter<>(
+                        this,
+                        android.R.layout.simple_spinner_dropdown_item,
+                        categorias
+                );
+
+        spinnerCategoria.setAdapter(
+                categoriaAdapter
         );
 
-        spinnerNivel.setAdapter(adapter);
+        // =====================================
+        // 🔥 ADAPTER NIVEL
+        // =====================================
 
-        spinnerNivel.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, android.view.View view, int position, long id) {
-                actualizarRecomendacion(niveles[position]);
-            }
+        ArrayAdapter<String> nivelAdapter =
+                new ArrayAdapter<>(
+                        this,
+                        android.R.layout.simple_spinner_dropdown_item,
+                        niveles
+                );
 
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
-        });
+        spinnerNivel.setAdapter(
+                nivelAdapter
+        );
+
+        // =====================================
+        // 🔥 LISTENERS
+        // =====================================
+
+        AdapterView.OnItemSelectedListener listener =
+                new AdapterView.OnItemSelectedListener() {
+
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id
+                    ) {
+
+                        actualizarRecomendacion(
+                                spinnerCategoria
+                                        .getSelectedItem()
+                                        .toString(),
+
+                                spinnerNivel
+                                        .getSelectedItem()
+                                        .toString()
+                        );
+                    }
+
+                    @Override
+                    public void onNothingSelected(
+                            AdapterView<?> parent
+                    ) {
+                    }
+                };
+
+        spinnerCategoria.setOnItemSelectedListener(
+                listener
+        );
+
+        spinnerNivel.setOnItemSelectedListener(
+                listener
+        );
+
+        // =====================================
+        // 🔥 BOTÓN AÑADIR
+        // =====================================
 
         btnAñadir.setOnClickListener(v -> {
 
-            String nivel = spinnerNivel.getSelectedItem().toString();
-            String recomendacion = txtRecomendacion.getText().toString();
+            String categoria =
+                    spinnerCategoria
+                            .getSelectedItem()
+                            .toString();
+
+            String nivel =
+                    spinnerNivel
+                            .getSelectedItem()
+                            .toString();
+
+            String recomendacion =
+                    txtRecomendacion
+                            .getText()
+                            .toString();
 
             new AlertDialog.Builder(this)
-                    .setTitle("Confirmar entrenamiento")
-                    .setMessage("Nivel: " + nivel + "\n\n" + recomendacion)
-                    .setPositiveButton("Añadir", (dialog, which) -> guardarEntrenamiento(nivel, recomendacion))
-                    .setNegativeButton("Cancelar", null)
+
+                    .setTitle(
+                            "Confirmar entrenamiento"
+                    )
+
+                    .setMessage(
+                            categoria +
+                                    " - " +
+                                    nivel +
+                                    "\n\n" +
+                                    recomendacion
+                    )
+
+                    .setPositiveButton(
+                            "Añadir",
+                            (dialog, which) ->
+                                    guardarEntrenamiento(
+                                            categoria,
+                                            nivel,
+                                            recomendacion
+                                    )
+                    )
+
+                    .setNegativeButton(
+                            "Cancelar",
+                            null
+                    )
+
                     .show();
         });
     }
 
-    // 🔥 MÉTODO LIMPIO Y CORRECTO
-    private void guardarEntrenamiento(String nivel, String recomendacion) {
+    // =====================================
+    // 🔥 GUARDAR ENTRENAMIENTO
+    // =====================================
 
-        String fechaHoy = LocalDate.now().toString(); // 🔥 FECHA REAL
+    private void guardarEntrenamiento(
+            String categoria,
+            String nivel,
+            String recomendacion
+    ) {
 
-        ArrayList<Tarea> lista = cargarTareas();
+        String fechaHoy =
+                LocalDate.now().toString();
 
-        Tarea nueva = new Tarea(
-                "🏋️ [" + nivel + "] " + recomendacion,
-                false,
-                fechaHoy
-        );
+        DatabaseHelper databaseHelper =
+                new DatabaseHelper(this);
 
-        lista.add(nueva);
+        SharedPreferences userPrefs =
+                getSharedPreferences(
+                        "UserPrefs",
+                        MODE_PRIVATE
+                );
 
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString("lista", gson.toJson(lista));
-        editor.apply();
+        String email =
+                userPrefs.getString(
+                        "email",
+                        null
+                );
 
-        Toast.makeText(this, "Guardado en: " + fechaHoy, Toast.LENGTH_SHORT).show();
+        if (email == null) {
 
-        finish();
+            Toast.makeText(
+                    this,
+                    "Error usuario",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        int usuarioId =
+                databaseHelper.obtenerIdUsuario(email);
+
+        String descripcionFinal =
+                recomendacion;
+
+        // 🔥 EXTRA CARRERA / NATACIÓN
+
+        if (categoria.equals("Carrera")
+                || categoria.equals("Natación")) {
+
+            String distancia =
+                    inputDistancia
+                            .getText()
+                            .toString()
+                            .trim();
+
+            String tiempo =
+                    inputTiempo
+                            .getText()
+                            .toString()
+                            .trim();
+
+            descripcionFinal +=
+                    "\n\n📏 Distancia: " +
+                            distancia +
+                            "\n⏱ Tiempo: " +
+                            tiempo;
+        }
+
+        boolean insertada =
+                databaseHelper.insertarTarea(
+                        usuarioId,
+                        categoria + " " + nivel,
+                        descripcionFinal,
+                        fechaHoy
+                );
+
+        if (insertada) {
+
+            Toast.makeText(
+                    this,
+                    "Entrenamiento añadido al calendario",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            finish();
+
+        } else {
+
+            Toast.makeText(
+                    this,
+                    "Error al guardar",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
     }
 
-    private void actualizarRecomendacion(String nivel) {
+    // =====================================
+    // 🔥 RECOMENDACIÓN
+    // =====================================
 
-        int diasSeguidos = contarDiasEntreno();
+    private void actualizarRecomendacion(
+            String categoria,
+            String nivel
+    ) {
 
         String recomendacion;
 
-        if (diasSeguidos >= 3) {
-            recomendacion =
-                    "Descanso activo:\n\n" +
-                            "- Caminar 20-30 min\n" +
-                            "- Movilidad\n" +
-                            "- Estiramientos";
+        // =====================================
+        // 🔥 INPUTS VISIBLES
+        // =====================================
+
+        if (categoria.equals("Carrera")
+                || categoria.equals("Natación")) {
+
+            inputDistancia.setVisibility(
+                    View.VISIBLE
+            );
+
+            inputTiempo.setVisibility(
+                    View.VISIBLE
+            );
+
         } else {
+
+            inputDistancia.setVisibility(
+                    View.GONE
+            );
+
+            inputTiempo.setVisibility(
+                    View.GONE
+            );
+        }
+
+        // =====================================
+        // 🔥 CALISTENIA
+        // =====================================
+
+        if (categoria.equals("Calistenia")) {
+
             switch (nivel) {
 
                 case "Básico":
+
                     recomendacion =
-                            "Rutina básica:\n\n" +
-                                    "- Caminar 20-30 min\n" +
-                                    "- Movilidad\n" +
-                                    "- Respiración";
+                            "🤸 Calistenia básica:\n\n" +
+                                    "• Dominadas con goma\n" +
+                                    "• Flexiones inclinadas\n" +
+                                    "• Core";
                     break;
 
                 case "Intermedio":
-                    recomendacion =
-                            "Rutina intermedia:\n\n" +
-                                    "- Correr 20 min\n" +
-                                    "- Sentadillas\n" +
-                                    "- Flexiones\n" +
-                                    "- Core";
-                    break;
 
-                case "Avanzado":
                     recomendacion =
-                            "Gym completo:\n\n" +
-                                    "- Press banca 4x8\n" +
-                                    "- Dominadas 4x8\n" +
-                                    "- Sentadilla 4x8\n" +
-                                    "- Peso muerto 3x10\n" +
-                                    "- Core";
+                            "🤸 Calistenia intermedia:\n\n" +
+                                    "• Dominadas libres\n" +
+                                    "• Fondos\n" +
+                                    "• Flexiones explosivas";
                     break;
 
                 default:
-                    recomendacion = "Moverse un poco";
+
+                    recomendacion =
+                            "🤸 Calistenia avanzada:\n\n" +
+                                    "• Muscle Up\n" +
+                                    "• Front Lever\n" +
+                                    "• Dominadas lastradas";
+                    break;
             }
         }
 
-        txtRecomendacion.setText(recomendacion);
+        // =====================================
+        // 🔥 HIPERTROFIA
+        // =====================================
+
+        else if (categoria.equals("Hipertrofia")) {
+
+            switch (nivel) {
+
+                case "Básico":
+
+                    recomendacion =
+                            "💪 Hipertrofia básica:\n\n" +
+                                    "• Press banca\n" +
+                                    "• Jalón al pecho\n" +
+                                    "• Sentadilla";
+                    break;
+
+                case "Intermedio":
+
+                    recomendacion =
+                            "💪 Push Pull Legs:\n\n" +
+                                    "• Press inclinado\n" +
+                                    "• Remo\n" +
+                                    "• Peso muerto";
+                    break;
+
+                default:
+
+                    recomendacion =
+                            "💪 Hipertrofia avanzada:\n\n" +
+                                    "• Volumen alto\n" +
+                                    "• Dropsets\n" +
+                                    "• Técnicas avanzadas";
+                    break;
+            }
+        }
+
+        // =====================================
+        // 🔥 CARRERA
+        // =====================================
+
+        else if (categoria.equals("Carrera")) {
+
+            recomendacion =
+                    "🏃 Carrera:\n\n" +
+                            "• Trabajo aeróbico\n" +
+                            "• Ritmo controlado";
+        }
+
+        // =====================================
+        // 🔥 NATACIÓN
+        // =====================================
+
+        else {
+
+            recomendacion =
+                    "🏊 Natación:\n\n" +
+                            "• Técnica\n" +
+                            "• Resistencia";
+        }
+
+        txtRecomendacion.setText(
+                recomendacion
+        );
     }
+
+    // =====================================
+    // 🔥 CONTAR DÍAS ENTRENANDO
+    // =====================================
 
     private int contarDiasEntreno() {
 
-        ArrayList<Tarea> lista = cargarTareas();
+        ArrayList<Tarea> lista =
+                cargarTareas();
 
         int contador = 0;
-        Calendar cal = Calendar.getInstance();
+
+        Calendar cal =
+                Calendar.getInstance();
 
         for (int i = 0; i < 5; i++) {
 
-            String fecha = String.format(Locale.getDefault(),
-                    "%04d-%02d-%02d",
-                    cal.get(Calendar.YEAR),
-                    cal.get(Calendar.MONTH) + 1,
-                    cal.get(Calendar.DAY_OF_MONTH));
+            String fecha =
+                    String.format(
+                            Locale.getDefault(),
+                            "%04d-%02d-%02d",
+                            cal.get(Calendar.YEAR),
+                            cal.get(Calendar.MONTH) + 1,
+                            cal.get(Calendar.DAY_OF_MONTH)
+                    );
 
             boolean hayEntreno = false;
 
             for (Tarea t : lista) {
-                if (t.getFecha() != null &&
-                        t.getFecha().equals(fecha) &&
-                        t.getTexto().contains("🏋️")) {
+
+                if (t.getFecha() != null
+                        && t.getFecha().equals(fecha)) {
 
                     hayEntreno = true;
+
                     break;
                 }
             }
 
             if (hayEntreno) {
+
                 contador++;
+
             } else {
+
                 break;
             }
 
-            cal.add(Calendar.DAY_OF_YEAR, -1);
+            cal.add(
+                    Calendar.DAY_OF_YEAR,
+                    -1
+            );
         }
 
         return contador;
     }
 
+    // =====================================
+    // 🔥 CARGAR TAREAS
+    // =====================================
+
     private ArrayList<Tarea> cargarTareas() {
-        String json = prefs.getString("lista", null);
+
+        String json =
+                prefs.getString(
+                        "lista",
+                        null
+                );
 
         if (json != null) {
-            Type type = new TypeToken<ArrayList<Tarea>>() {}.getType();
-            return gson.fromJson(json, type);
+
+            Type type =
+                    new TypeToken<ArrayList<Tarea>>() {
+                    }.getType();
+
+            return gson.fromJson(
+                    json,
+                    type
+            );
+
         } else {
+
             return new ArrayList<>();
         }
     }

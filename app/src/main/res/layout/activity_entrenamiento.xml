@@ -1,34 +1,159 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Selecciona tu nivel"
-        android:textSize="20sp"
-        android:textStyle="bold"/>
+    android:background="#F3F4F6">
 
-    <Spinner
-        android:id="@+id/spinnerNivel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <TextView
-        android:id="@+id/txtRecomendacion"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Recomendación..."
-        android:layout_marginTop="20dp"
-        android:textSize="16sp"/>
 
-    <Button
-        android:id="@+id/btnAñadir"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Añadir entrenamiento"
-        android:layout_marginTop="20dp"/>
+        android:orientation="vertical"
 
-</LinearLayout>
+        android:padding="20dp">
+
+        <!-- 🔥 TÍTULO -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:text="🏋️ Sistema de Entrenamiento"
+
+            android:textSize="26sp"
+
+            android:textStyle="bold"
+
+            android:textColor="#111827"
+
+            android:layout_marginBottom="20dp"/>
+
+        <!-- 🔥 CATEGORÍA -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:text="Categoría"
+
+            android:textStyle="bold"
+
+            android:textSize="16sp"
+
+            android:textColor="#374151"/>
+
+        <Spinner
+            android:id="@+id/spinnerCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="8dp"
+
+            android:background="#FFFFFF"/>
+
+        <!-- 🔥 NIVEL -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:text="Nivel"
+
+            android:textStyle="bold"
+
+            android:textSize="16sp"
+
+            android:textColor="#374151"
+
+            android:layout_marginTop="20dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerNivel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="8dp"
+
+            android:background="#FFFFFF"/>
+
+        <!-- 🔥 INFO EXTRA -->
+
+        <EditText
+            android:id="@+id/inputDistancia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:hint="Distancia (opcional)"
+
+            android:layout_marginTop="20dp"
+
+            android:visibility="gone"/>
+
+        <EditText
+            android:id="@+id/inputTiempo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:hint="Tiempo (opcional)"
+
+            android:layout_marginTop="10dp"
+
+            android:visibility="gone"/>
+
+        <!-- 🔥 RECOMENDACIÓN -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:text="Entrenamiento"
+
+            android:textStyle="bold"
+
+            android:textSize="16sp"
+
+            android:textColor="#374151"
+
+            android:layout_marginTop="24dp"/>
+
+        <TextView
+            android:id="@+id/txtRecomendacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="10dp"
+
+            android:padding="16dp"
+
+            android:text="Recomendación..."
+
+            android:textSize="15sp"
+
+            android:textColor="#111827"
+
+            android:background="#FFFFFF"/>
+
+        <!-- 🔥 BOTÓN -->
+
+        <Button
+            android:id="@+id/btnAñadir"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:text="Añadir al calendario"
+
+            android:textStyle="bold"
+
+            android:layout_marginTop="30dp"
+
+            android:backgroundTint="#7C5CFF"
+
+            android:textColor="#FFFFFF"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -310,6 +310,10 @@ public class DiaActivity extends AppCompatActivity {
                         cursor.getString(
                                 cursor.getColumnIndexOrThrow("titulo")
                         );
+                String descripcion =
+                        cursor.getString(
+                                cursor.getColumnIndexOrThrow("descripcion")
+                        );
 
                 String fecha =
                         cursor.getString(
@@ -328,6 +332,7 @@ public class DiaActivity extends AppCompatActivity {
                         new Tarea(
                                 id,
                                 titulo,
+                                descripcion,
                                 completada,
                                 fecha
                         );

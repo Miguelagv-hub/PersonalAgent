@@ -53,19 +53,78 @@ public class TareaAdapter extends ArrayAdapter<Tarea> {
         TextView texto =
                 convertView.findViewById(R.id.textTarea);
 
+        TextView textDescripcion =
+                convertView.findViewById(R.id.textDescripcion);
+
         CheckBox check =
                 convertView.findViewById(R.id.checkTarea);
 
         ImageView btnEliminar =
                 convertView.findViewById(R.id.btnEliminar);
 
+        ImageView imgExpandir =
+                convertView.findViewById(R.id.imgExpandir);
+
         texto.setText(tarea.getTexto());
+
+        // =====================================
+        // 🔥 DESCRIPCIÓN DESPLEGABLE
+        // =====================================
+
+        String descripcion =
+                tarea.getDescripcion();
+
+        if (descripcion != null
+                && !descripcion.isEmpty()) {
+
+            imgExpandir.setVisibility(View.VISIBLE);
+
+            textDescripcion.setText(descripcion);
+
+            textDescripcion.setVisibility(View.GONE);
+
+            imgExpandir.setRotation(0);
+
+            imgExpandir.setOnClickListener(v -> {
+
+                if (textDescripcion.getVisibility()
+                        == View.GONE) {
+
+                    textDescripcion.setVisibility(
+                            View.VISIBLE
+                    );
+
+                    imgExpandir.animate()
+                            .rotation(180)
+                            .setDuration(200);
+
+                } else {
+
+                    textDescripcion.setVisibility(
+                            View.GONE
+                    );
+
+                    imgExpandir.animate()
+                            .rotation(0)
+                            .setDuration(200);
+                }
+            });
+
+        } else {
+
+            imgExpandir.setVisibility(View.GONE);
+
+            textDescripcion.setVisibility(View.GONE);
+        }
 
         check.setOnCheckedChangeListener(null);
 
         check.setChecked(tarea.isCompletada());
 
+        // =====================================
         // 🔥 TEXTO TACHADO
+        // =====================================
+
         if (tarea.isCompletada()) {
 
             texto.setPaintFlags(
@@ -81,7 +140,10 @@ public class TareaAdapter extends ArrayAdapter<Tarea> {
             );
         }
 
+        // =====================================
         // 🔥 CHECKBOX
+        // =====================================
+
         check.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> {
 
@@ -99,7 +161,10 @@ public class TareaAdapter extends ArrayAdapter<Tarea> {
                 }
         );
 
+        // =====================================
         // 🔥 ELIMINAR
+        // =====================================
+
         btnEliminar.setOnClickListener(v -> {
 
             if (listener != null) {

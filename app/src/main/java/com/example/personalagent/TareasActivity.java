@@ -306,6 +306,10 @@ public class TareasActivity extends AppCompatActivity {
 
                 String titulo = cursor.getString(
                         cursor.getColumnIndexOrThrow("titulo"));
+                String descripcion =
+                        cursor.getString(
+                                cursor.getColumnIndexOrThrow("descripcion")
+                        );
 
                 String fecha = cursor.getString(
                         cursor.getColumnIndexOrThrow("fecha"));
@@ -319,6 +323,7 @@ public class TareasActivity extends AppCompatActivity {
                 Tarea tarea = new Tarea(
                         id,
                         titulo,
+                        descripcion,
                         completada,
                         fecha
                 );
